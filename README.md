@@ -1,0 +1,71 @@
+# Creator Desk Machine Products
+
+<img src="icon.png" alt="Creator Desk" width="96" align="right">
+
+[![mcptry](https://mcptry.com/badge/com.creatordeskai/machine-products)](https://mcptry.com/servers/com.creatordeskai/machine-products)
+
+A **remote MCP server** with pay-per-call web and agent-readiness tools for AI agents. Paid tools are settled per call with **x402** in **USDC on Base**. There are no API keys, accounts, or subscriptions.
+
+- **MCP endpoint (Streamable HTTP):** `https://api.creatordeskai.com/mcp`
+- **Official MCP Registry:** `com.creatordeskai/machine-products` ([registry entry](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.creatordeskai/machine-products))
+- **x402 discovery:** https://api.creatordeskai.com/.well-known/x402
+- **OpenAPI:** https://api.creatordeskai.com/openapi.json
+- **Agent guide:** https://api.creatordeskai.com/llms.txt
+- **A2A agent card:** https://api.creatordeskai.com/.well-known/agent-card.json
+
+This repository holds public listing material only: the README, the registry `server.json`, the icon, and examples. The hosted service runs at `api.creatordeskai.com`.
+
+## Tools
+
+| Tool | What it does | Price per call |
+|---|---|---|
+| `creator_desk_extract_page` | Public HTTPS page → clean Markdown + page metadata | $0.002 |
+| `creator_desk_inspect_url` | HTTP status, redirects, latency, security headers, page metadata | $0.002 |
+| `creator_desk_lookup_dns` | DNS records for a public hostname (optional record type) | $0.002 |
+| `creator_desk_agent_preflight` | A2A + x402 readiness verdict for a public agent origin, with surface checks | $0.002 |
+| `creator_desk_check_broken_links` | Status, redirects and latency for up to 20 URLs; flags broken links | $0.005 |
+| `creator_desk_verify_completion` | Storefront commerce-readiness verdict: defects, fixes, evidence receipt | $0.01 |
+| `creator_desk_word_count` | Word count / deterministic payment canary | $0.001 |
+| `creator_desk_machine_distribution_offers` | Machine Distribution pricing, page, and checkout links | Free |
+| `creator_desk_machine_acquisition_offers` | Machine Acquisition Network pricing, page, and checkout links | Free |
+| `creator_desk_machine_router_offers` | Machine Marketplace Router pricing, page, and checkout links | Free |
+
+All tools are read-only and carry MCP tool annotations. Every argument has a description.
+
+The same paid tools are also plain HTTP POST routes: `/v1/web/extract`, `/v1/url/inspect`, `/v1/dns/lookup`, `/v1/agent/preflight`, `/v1/web/broken-links`, `/v1/commerce/readiness`, and `/v1/marketplace/word-count`.
+
+## How payment works (x402)
+
+1. Call a paid tool or route without payment. The server answers with **HTTP 402** for HTTP routes, or a payment-required tool result for MCP. The terms are in both the `PAYMENT-REQUIRED` header and the JSON body (`accepts[]`): scheme `exact`, network `eip155:8453` (Base), asset USDC (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`), the amount, and `payTo`.
+2. An x402-capable client signs a USDC authorization (EIP-3009) for that exact amount and retries with the payment header.
+3. The Coinbase CDP facilitator verifies and settles the payment on Base, and the server returns the result.
+
+Unpaid probes never run the tool. Any x402 v2 client works. See https://x402.org.
+
+## Quick start
+
+Add the server to any MCP client that supports remote Streamable HTTP servers:
+
+```json
+{
+  "mcpServers": {
+    "creator-desk": { "url": "https://api.creatordeskai.com/mcp" }
+  }
+}
+```
+
+See [`examples/`](examples/) for raw JSON-RPC and HTTP calls.
+
+## Sister services
+
+- **Machine Distribution**: make an x402 service, MCP server, or API discoverable and buyable by agents. https://api.creatordeskai.com/machine-growth
+- **Machine Acquisition Network**: find agent-buyer channels and get zero-spend placement. https://api.creatordeskai.com/machine-acquisition
+- **Machine Marketplace Router**: rank paid machine services by task fit, payment health, latency, and price. https://api.creatordeskai.com/machine-router
+
+## Contact
+
+Creator Desk AI, https://creatordeskai.com, creatordeskai@gmail.com
+
+## License
+
+The documentation and examples in this repository are under the [MIT License](LICENSE). The hosted service is governed by its own terms.
