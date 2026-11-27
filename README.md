@@ -4,6 +4,8 @@
 
 [![mcptry](https://mcptry.com/badge/com.creatordeskai/machine-products)](https://mcptry.com/servers/com.creatordeskai/machine-products)
 
+[![Creator Desk Machine Products MCP connector](https://glama.ai/mcp/connectors/com.creatordeskai/machine-products/badges/score.svg)](https://glama.ai/mcp/connectors/com.creatordeskai/machine-products)
+
 A **remote MCP server** with pay-per-call web and agent-readiness tools for AI agents. Paid tools are settled per call with **x402** in **USDC on Base**. There are no API keys, accounts, or subscriptions.
 
 - **MCP endpoint (Streamable HTTP):** `https://api.creatordeskai.com/mcp`
