@@ -15,6 +15,15 @@ A **remote MCP server** with pay-per-call web and agent-readiness tools for AI a
 - **Agent guide:** https://api.creatordeskai.com/llms.txt
 - **A2A agent card:** https://api.creatordeskai.com/.well-known/agent-card.json
 
+Also on PayAPI Market (settlement-verified; PayAPI takes 0% of each job):
+
+- [`/v1/dns/lookup`](https://payapi.market/api/use-when-you-have-a-public-dns-hostname-and-optional-record-type-and-need-the)
+- [`/v1/agent/preflight`](https://payapi.market/api/use-when-you-have-a-public-https-agent-origin-and-need-an-a2a-and-x402)
+- [`/v1/web/extract`](https://payapi.market/api/use-when-you-have-a-public-https-html-page-url-and-need-clean-markdown-and-page)
+- [`/v1/url/inspect`](https://payapi.market/api/use-when-you-have-a-public-https-url-and-need-its-http-status-redirects)
+- [`/v1/web/broken-links`](https://payapi.market/api/use-when-you-have-up-to-20-public-https-urls-and-need-per-link-status)
+- [`/v1/commerce/readiness`](https://payapi.market/api/use-when-you-have-a-storefront-url-and-supplied-evidence-and-need-a-readiness)
+
 This repository holds public listing material only: the README, the registry `server.json`, the icon, and examples. The hosted service runs at `api.creatordeskai.com`.
 
 ## Tools
