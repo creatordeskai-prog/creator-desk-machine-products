@@ -1,5 +1,7 @@
 # Creator Desk Machine Products
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/creatordeskai-prog-creator-desk-machine-products-jdmq77?v=ec1500d6e36f9dc6810829ea755e4e2c)](https://m8ven.ai/mcp/creatordeskai-prog-creator-desk-machine-products-jdmq77?s=readme)
+
 <img src="icon.png" alt="Creator Desk" width="96" align="right">
 
 [![mcptry](https://mcptry.com/badge/com.creatordeskai/machine-products)](https://mcptry.com/servers/com.creatordeskai/machine-products)
