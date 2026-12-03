@@ -14,6 +14,7 @@ A **remote MCP server** with pay-per-call web and agent-readiness tools for AI a
 - **OpenAPI:** https://api.creatordeskai.com/openapi.json
 - **Agent guide:** https://api.creatordeskai.com/llms.txt
 - **A2A agent card:** https://api.creatordeskai.com/.well-known/agent-card.json
+- **Card billing (no wallet needed):** https://api.creatordeskai.com/billing — eligible HTTP utilities include 10 free calls a day, then metered API keys
 
 Also on PayAPI Market (settlement-verified; PayAPI takes 0% of each job):
 
