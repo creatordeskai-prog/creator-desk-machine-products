@@ -80,6 +80,8 @@ function request(target: Target, signed?: string): Promise<Response> {
     "X-CreatorDesk-QA-Run": target.requestId,
   });
   if (target.body !== undefined) headers.set("Content-Type", "application/json");
+  // Payment QA must request a paid quote even if an HTTP trial is available.
+  headers.set("X-Creator-Desk-Skip-Trial", "1");
   if (signed) headers.set("PAYMENT-SIGNATURE", signed);
   return fetch(target.url, {
     method: target.method, body: target.body, headers, redirect: "manual", cache: "no-store",
