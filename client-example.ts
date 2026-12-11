@@ -9,7 +9,7 @@ const client = new x402Client().register(base, new ExactEvmScheme(privateKeyToAc
 client.registerPolicy((v, rs) => v === 2 ? rs.filter(r => r.network === base && r.scheme === "exact" && r.asset.toLowerCase() === usdc && r.payTo.toLowerCase() === payTo && (r.extra?.assetTransferMethod === undefined || r.extra.assetTransferMethod === "eip3009") && r.extra?.name === "USD Coin" && r.extra?.version === "2" && /^\d+$/.test(r.amount) && BigInt(r.amount) === (url ? 10000n : 1000n)) : []);
 const paid = wrapFetchWithPayment(fetch, client);
 const path = url ? "/v1/extract-business-audit" : "/v1/marketplace/word-count";
-const res = await paid("https://api.creatordeskai.com" + path, { redirect: "error", signal: AbortSignal.timeout(25000), ...(url ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({url}) } : {}) });
+const res = await paid("https://api.creatordeskai.com" + path, { redirect: "error", signal: AbortSignal.timeout(25000), ...(url ? { method: "POST", headers: { "content-type": "application/json", "x-creator-desk-skip-trial": "1" }, body: JSON.stringify({url}) } : {}) });
 const receipt = res.headers.get("PAYMENT-RESPONSE");
 if (!res.ok || !receipt || !decodePaymentResponseHeader(receipt).success) throw new Error(`No confirmed settlement header (HTTP ${res.status}); inspect before retrying.`);
 console.log(await res.json(), decodePaymentResponseHeader(receipt));

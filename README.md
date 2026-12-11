@@ -54,7 +54,7 @@ The same paid tools are also plain HTTP POST routes: `/v1/web/extract`, `/v1/url
 2. An x402-capable client signs a USDC authorization (EIP-3009) for that exact amount and retries with the payment header.
 3. The Coinbase CDP facilitator verifies and settles the payment on Base, and the server returns the result.
 
-Unpaid probes never run the tool. Any x402 v2 client works. See https://x402.org.
+Unpaid calls outside an available free trial do not run paid tools. For an unpaid paid-route quote, send `X-Creator-Desk-Skip-Trial: 1` where trials are supported. Any x402 v2 client works. See https://x402.org.
 
 ## Quick start
 
@@ -79,7 +79,7 @@ With Node.js 22.19 or later, run `npm install --ignore-scripts` and `npm run typ
 
 ### Base settlement smoke test
 
-Dry-run first: `npm run settlement:smoke -- --manifest payment-targets.example.json`. The included manifest covers seven read-only routes including the business audit and caps the run at 0.024 USDC. Dry runs do not need a key or send payment.
+Dry-run first: `npm run settlement:smoke -- --manifest payment-targets.example.json`. The included manifest covers seven read-only routes including the business audit and caps the run at 0.024 USDC. Dry runs do not need a key or send payment. The smoke script sends `X-Creator-Desk-Skip-Trial: 1` so trial responses do not mask payment quotes.
 
 For the paid run, first load `X402_PRIVATE_KEY`, `X402_BASE_RPC_URL` (trusted HTTPS Base mainnet RPC), and `X402_QA_WALLET_ADDRESS` (the public address of your separate low-balance internal wallet) from your local environment. Exclude the QA wallet from external-sales reporting before running.
 
