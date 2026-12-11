@@ -1,0 +1,15 @@
+import { wrapFetchWithPayment, x402Client, decodePaymentResponseHeader } from "@x402/fetch";
+import { ExactEvmScheme } from "@x402/evm/exact/client";
+import { privateKeyToAccount } from "viem/accounts";
+const key = process.env.X402_PRIVATE_KEY;
+if (!key || !/^0x[0-9a-f]{64}$/i.test(key)) throw new Error("Set a local test-wallet key in X402_PRIVATE_KEY.");
+const base = "eip155:8453", usdc = "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913";
+const payTo = "0x1a734594f11a38745e79666489a5d050ce2276a1", url = process.env.AUDIT_URL;
+const client = new x402Client().register(base, new ExactEvmScheme(privateKeyToAccount(key as `0x${string}`)));
+client.registerPolicy((v, rs) => v === 2 ? rs.filter(r => r.network === base && r.scheme === "exact" && r.asset.toLowerCase() === usdc && r.payTo.toLowerCase() === payTo && (r.extra?.assetTransferMethod === undefined || r.extra.assetTransferMethod === "eip3009") && r.extra?.name === "USD Coin" && r.extra?.version === "2" && /^\d+$/.test(r.amount) && BigInt(r.amount) === (url ? 10000n : 1000n)) : []);
+const paid = wrapFetchWithPayment(fetch, client);
+const path = url ? "/v1/extract-business-audit" : "/v1/marketplace/word-count";
+const res = await paid("https://api.creatordeskai.com" + path, { redirect: "error", signal: AbortSignal.timeout(25000), ...(url ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({url}) } : {}) });
+const receipt = res.headers.get("PAYMENT-RESPONSE");
+if (!res.ok || !receipt || !decodePaymentResponseHeader(receipt).success) throw new Error(`No confirmed settlement header (HTTP ${res.status}); inspect before retrying.`);
+console.log(await res.json(), decodePaymentResponseHeader(receipt));

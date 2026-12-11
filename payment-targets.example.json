@@ -1,0 +1,67 @@
+{
+  "targets": [
+    {
+      "id": "word-count",
+      "method": "GET",
+      "path": "/v1/marketplace/word-count",
+      "maxUsdc": "0.001"
+    },
+    {
+      "id": "dns",
+      "method": "POST",
+      "path": "/v1/dns/lookup",
+      "maxUsdc": "0.002",
+      "body": {
+        "host": "creatordeskai.com",
+        "type": "A"
+      }
+    },
+    {
+      "id": "page-extract",
+      "method": "POST",
+      "path": "/v1/web/extract",
+      "maxUsdc": "0.002",
+      "body": {
+        "url": "https://creatordeskai.com/"
+      }
+    },
+    {
+      "id": "url-inspect",
+      "method": "POST",
+      "path": "/v1/url/inspect",
+      "maxUsdc": "0.002",
+      "body": {
+        "url": "https://creatordeskai.com/"
+      }
+    },
+    {
+      "id": "agent-preflight",
+      "method": "POST",
+      "path": "/v1/agent/preflight",
+      "maxUsdc": "0.002",
+      "body": {
+        "origin": "https://api.creatordeskai.com"
+      }
+    },
+    {
+      "id": "broken-links",
+      "method": "POST",
+      "path": "/v1/web/broken-links",
+      "maxUsdc": "0.005",
+      "body": {
+        "urls": [
+          "https://creatordeskai.com/"
+        ]
+      }
+    },
+    {
+      "id": "business-audit",
+      "method": "POST",
+      "path": "/v1/extract-business-audit",
+      "maxUsdc": "0.01",
+      "body": {
+        "url": "https://madebuyable.com/"
+      }
+    }
+  ]
+}

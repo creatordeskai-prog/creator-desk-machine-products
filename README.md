@@ -70,6 +70,26 @@ Add the server to any MCP client that supports remote Streamable HTTP servers:
 
 See [`examples/`](examples/) for raw JSON-RPC and HTTP calls.
 
+## Developer Quickstart: paid HTTP
+
+With Node.js 22.19 or later, run `npm install --ignore-scripts` and `npm run typecheck` in this checkout. Keep test-wallet secrets in your local secret manager. Never commit keys or paste them into chat, command arguments, or shell history.
+
+- [Business audit](https://api.creatordeskai.com/openapi.json): `POST /v1/extract-business-audit`, 0.01 USDC. Send JSON such as `{"url":"https://example.com/"}`. It checks public homepage metadata, structured data and `llms.txt`; it does not test for vulnerabilities or prove search placement. [Free fictional-input sample](https://api.creatordeskai.com/v1/extract-business-audit/sample).
+- [`client-example.ts`](client-example.ts) makes one real paid request when a local `X402_PRIVATE_KEY` is available. Without `AUDIT_URL` it runs the 0.001 USDC word-count canary. Set `AUDIT_URL=https://example.com/` to run the 0.01 USDC audit instead. It checks the accepted payment terms before authorizing.
+
+### Base settlement smoke test
+
+Dry-run first: `npm run settlement:smoke -- --manifest payment-targets.example.json`. The included manifest covers seven read-only routes including the business audit and caps the run at 0.024 USDC. Dry runs do not need a key or send payment.
+
+For the paid run, first load `X402_PRIVATE_KEY`, `X402_BASE_RPC_URL` (trusted HTTPS Base mainnet RPC), and `X402_QA_WALLET_ADDRESS` (the public address of your separate low-balance internal wallet) from your local environment. Exclude the QA wallet from external-sales reporting before running.
+
+```sh
+X402_TOTAL_MAX_USDC=0.024 npm run settlement:smoke -- --manifest payment-targets.example.json --execute
+```
+
+The runner pins Base mainnet (`eip155:8453`), native Base USDC and payee `0x1A734594F11A38745e79666489A5d050ce2276A1`; it rejects any configured budget above 0.05 USDC. It logs the verified payer address as internal QA and checks the on-chain receipt against the exact authorization. The log label by itself does not configure external sales dashboards. If an outcome is ambiguous, reconcile the wallet and provider before attempting again. A 402 challenge is not a sale.
+
+
 ## Sister services
 
 - **Machine Distribution**: make an x402 service, MCP server, or API discoverable and buyable by agents. https://api.creatordeskai.com/machine-growth
@@ -78,7 +98,7 @@ See [`examples/`](examples/) for raw JSON-RPC and HTTP calls.
 
 ## Contact
 
-Creator Desk AI, https://creatordeskai.com, creatordeskai@gmail.com
+Creator Desk AI, https://creatordeskai.com, hello@creatordeskai.com
 
 ## License
 
