@@ -1,0 +1,12 @@
+{
+  "name": "@creatordeskai/mcp-server",
+  "version": "0.1.0",
+  "description": "Local stdio bridge to Creator Desk AI's hosted MCP tools",
+  "type": "module",
+  "bin": { "mcp-server": "dist/index.js" },
+  "files": ["dist/index.js", "index.ts"],
+  "engines": { "node": ">=22.12.0" },
+  "scripts": { "build": "tsc", "typecheck": "tsc --noEmit", "prepack": "npm run build" },
+  "dependencies": { "@modelcontextprotocol/sdk": "1.32.2" },
+  "devDependencies": { "@types/node": "^22.0.0", "typescript": "5.9.3" }
+}
