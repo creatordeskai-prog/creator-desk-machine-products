@@ -1,5 +1,32 @@
 # Creator Desk Machine Products
 
+## Start here: turn a public webpage into Markdown
+
+Give your agent clean text from an HTTPS page for research, monitoring, or document workflows. Send `{"url":"https://example.com/"}` to `POST /v1/utility/web-to-markdown`. The response includes `markdown`, `title`, `url`, and `word_count`.
+
+**Free trial, no wallet:** The document trial shares 25 calls per IP per UTC day with Business Audit when enabled. A `402` response never spends money on its own.
+
+```sh
+curl -sS https://api.creatordeskai.com/v1/utility/web-to-markdown \
+  -H 'Content-Type: application/json' \
+  --data '{"url":"https://example.com/"}'
+```
+
+**Quote, then pay for one call:** Run `npm install --ignore-scripts` in this repo (Node.js 22.19+). [web-to-markdown.ts](web-to-markdown.ts) defaults to a quote-only check without a wallet and accepts only the pinned endpoint, Base mainnet, native USDC, the Creator Desk recipient, and exactly 0.01 USDC.
+
+```sh
+X402_EXECUTE=0 node --import tsx web-to-markdown.ts https://example.com/
+```
+
+To authorize exactly one paid retry, privately load `X402_PRIVATE_KEY` from your own low-balance wallet and run:
+
+```sh
+X402_EXECUTE=1 node --import tsx web-to-markdown.ts https://example.com/
+```
+
+A successful paid run prints JSON with `markdown` and the settlement receipt, including its Base transaction hash. If payment is uncertain, inspect the transaction before retrying. When using a tagged directory link, set `X402_MARKETPLACE_SOURCE` to that link’s `utm_source` value to carry the referral through both requests.
+
+
 [![M8ven Score](https://m8ven.ai/badge/mcp/creatordeskai-prog-creator-desk-machine-products-jdmq77?v=ec1500d6e36f9dc6810829ea755e4e2c)](https://m8ven.ai/mcp/creatordeskai-prog-creator-desk-machine-products-jdmq77?s=readme)
 
 <img src="icon.png" alt="Creator Desk" width="96" align="right">
@@ -103,3 +130,22 @@ Creator Desk AI, https://creatordeskai.com, hello@creatordeskai.com
 ## License
 
 The documentation and examples in this repository are under the [MIT License](LICENSE). The hosted service is governed by its own terms.
+
+
+## Directory referral links
+
+Start with the [developer docs](https://api.creatordeskai.com/docs?utm_source=github). Directory maintainers can use a tagged **documentation** link without changing the MCP, API, or payment endpoint. The tag is optional and does not change prices, trial limits, or access.
+
+| Directory | Documentation link |
+| --- | --- |
+| Agent402 | [Developer docs](https://api.creatordeskai.com/docs?utm_source=agent402) |
+| Agenstry | [Developer docs](https://api.creatordeskai.com/docs?utm_source=agenstry) |
+| Glama | [Developer docs](https://api.creatordeskai.com/docs?utm_source=glama) |
+| M8ven | [Developer docs](https://api.creatordeskai.com/docs?utm_source=m8ven) |
+| mcptry | [Developer docs](https://api.creatordeskai.com/docs?utm_source=mcptry) |
+| Official MCP Registry | [Developer docs](https://api.creatordeskai.com/docs?utm_source=official-mcp-registry) |
+| PayAPI | [Developer docs](https://api.creatordeskai.com/docs?utm_source=payapi) |
+| x402 List | [Developer docs](https://api.creatordeskai.com/docs?utm_source=x402-list) |
+| x402scan | [Developer docs](https://api.creatordeskai.com/docs?utm_source=x402scan) |
+
+If you choose to pass the referral along, send the optional `X-Creator-Desk-Source: SOURCE` header on the first API request and the paid retry, using the value from the docs link. Do not put the tags on payment or MCP transport URLs.
