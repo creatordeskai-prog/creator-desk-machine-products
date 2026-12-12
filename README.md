@@ -103,3 +103,22 @@ Creator Desk AI, https://creatordeskai.com, hello@creatordeskai.com
 ## License
 
 The documentation and examples in this repository are under the [MIT License](LICENSE). The hosted service is governed by its own terms.
+
+
+## Directory referral links
+
+Start with the [developer docs](https://api.creatordeskai.com/docs?utm_source=github). Directory maintainers can use a tagged **documentation** link without changing the MCP, API, or payment endpoint. The tag is optional and does not change prices, trial limits, or access.
+
+| Directory | Documentation link |
+| --- | --- |
+| Agent402 | [Developer docs](https://api.creatordeskai.com/docs?utm_source=agent402) |
+| Agenstry | [Developer docs](https://api.creatordeskai.com/docs?utm_source=agenstry) |
+| Glama | [Developer docs](https://api.creatordeskai.com/docs?utm_source=glama) |
+| M8ven | [Developer docs](https://api.creatordeskai.com/docs?utm_source=m8ven) |
+| mcptry | [Developer docs](https://api.creatordeskai.com/docs?utm_source=mcptry) |
+| Official MCP Registry | [Developer docs](https://api.creatordeskai.com/docs?utm_source=official-mcp-registry) |
+| PayAPI | [Developer docs](https://api.creatordeskai.com/docs?utm_source=payapi) |
+| x402 List | [Developer docs](https://api.creatordeskai.com/docs?utm_source=x402-list) |
+| x402scan | [Developer docs](https://api.creatordeskai.com/docs?utm_source=x402scan) |
+
+If you choose to pass the referral along, send the optional `X-Creator-Desk-Source: SOURCE` header on the first API request and the paid retry, using the value from the docs link. Do not put the tags on payment or MCP transport URLs.
