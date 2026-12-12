@@ -10,6 +10,8 @@
   },
   "include": [
     "client-example.ts",
-    "settlement-smoke.ts"
+    "settlement-smoke.ts",
+    "commerce-readiness.ts",
+    "web-to-markdown.ts"
   ]
 }

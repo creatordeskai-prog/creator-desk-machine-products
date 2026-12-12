@@ -1,0 +1,143 @@
+{
+  "verification_id": "a3479705-7346-4bca-9475-bd6b3d301070",
+  "standard_id": "CDS-COMMERCE-001",
+  "standard_version": "0.2.0",
+  "verdict": "INCOMPLETE_EVIDENCE",
+  "tests_performed": [
+    {
+      "test_id": "public_https_origin",
+      "status": "pass",
+      "evidence": "https://example.com/",
+      "message": "Target storefront is a syntactically valid public HTTPS URL"
+    },
+    {
+      "test_id": "contact_page",
+      "status": "pass",
+      "evidence": "https://example.com/contact",
+      "message": "Contact page is a syntactically valid public HTTPS URL"
+    },
+    {
+      "test_id": "shipping_policy",
+      "status": "pass",
+      "evidence": "https://example.com/shipping",
+      "message": "Shipping policy is a syntactically valid public HTTPS URL"
+    },
+    {
+      "test_id": "returns_policy",
+      "status": "unknown",
+      "evidence": null,
+      "message": "Returns policy evidence is missing"
+    },
+    {
+      "test_id": "privacy_policy",
+      "status": "pass",
+      "evidence": "https://example.com/privacy",
+      "message": "Privacy policy is a syntactically valid public HTTPS URL"
+    },
+    {
+      "test_id": "terms_policy",
+      "status": "pass",
+      "evidence": "https://example.com/terms",
+      "message": "Terms page is a syntactically valid public HTTPS URL"
+    },
+    {
+      "test_id": "product_title",
+      "status": "pass",
+      "evidence": "Example Trail Mug",
+      "message": "Product title evidence is present"
+    },
+    {
+      "test_id": "product_price",
+      "status": "pass",
+      "evidence": {
+        "amount": 25,
+        "currency": "USD"
+      },
+      "message": "Product price evidence is structurally valid"
+    },
+    {
+      "test_id": "inventory_state",
+      "status": "pass",
+      "evidence": "in_stock",
+      "message": "Inventory state evidence is present"
+    },
+    {
+      "test_id": "cart_available",
+      "status": "pass",
+      "evidence": true,
+      "message": "Cart is reported available"
+    },
+    {
+      "test_id": "checkout_available",
+      "status": "pass",
+      "evidence": true,
+      "message": "Checkout is reported available"
+    },
+    {
+      "test_id": "cart_url",
+      "status": "pass",
+      "evidence": "https://example.com/cart",
+      "message": "Cart URL is a syntactically valid public HTTPS URL"
+    },
+    {
+      "test_id": "checkout_url",
+      "status": "pass",
+      "evidence": "https://example.com/checkout",
+      "message": "Checkout URL is a syntactically valid public HTTPS URL"
+    }
+  ],
+  "passed_tests": [
+    "public_https_origin",
+    "contact_page",
+    "shipping_policy",
+    "privacy_policy",
+    "terms_policy",
+    "product_title",
+    "product_price",
+    "inventory_state",
+    "cart_available",
+    "checkout_available",
+    "cart_url",
+    "checkout_url"
+  ],
+  "failed_tests": [],
+  "unknown_tests": [
+    "returns_policy"
+  ],
+  "evidence": {
+    "contact_url": "https://example.com/contact",
+    "shipping_url": "https://example.com/shipping",
+    "privacy_url": "https://example.com/privacy",
+    "terms_url": "https://example.com/terms",
+    "product": {
+      "title": "Example Trail Mug",
+      "price": {
+        "amount": 25,
+        "currency": "USD"
+      },
+      "inventory": "in_stock"
+    },
+    "cart": {
+      "available": true,
+      "url": "https://example.com/cart"
+    },
+    "checkout": {
+      "available": true,
+      "url": "https://example.com/checkout"
+    }
+  },
+  "defects": [],
+  "corrective_actions": [
+    {
+      "test_id": "returns_policy",
+      "action": "Provide evidence for returns_policy and resubmit."
+    }
+  ],
+  "next_action": "PROVIDE_MISSING_EVIDENCE",
+  "timestamp": "2026-12-12T22:11:17.665Z",
+  "verifier_version": "creator-desk-agent-supervisor/0.2.0",
+  "evidence_receipt": {
+    "algorithm": "sha256",
+    "digest": "2b04f590c1f795af0ee1ce433528358fa503912d0a8bd906fa8e160777c26613"
+  }
+}
