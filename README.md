@@ -1,5 +1,32 @@
 # Creator Desk Machine Products
 
+## Start here: turn a public webpage into Markdown
+
+Give your agent clean text from an HTTPS page for research, monitoring, or document workflows. Send `{"url":"https://example.com/"}` to `POST /v1/utility/web-to-markdown`. The response includes `markdown`, `title`, `url`, and `word_count`.
+
+**Free trial, no wallet:** The document trial shares 25 calls per IP per UTC day with Business Audit when enabled. A `402` response never spends money on its own.
+
+```sh
+curl -sS https://api.creatordeskai.com/v1/utility/web-to-markdown \
+  -H 'Content-Type: application/json' \
+  --data '{"url":"https://example.com/"}'
+```
+
+**Quote, then pay for one call:** Run `npm install --ignore-scripts` in this repo (Node.js 22.19+). [web-to-markdown.ts](web-to-markdown.ts) defaults to a quote-only check without a wallet and accepts only the pinned endpoint, Base mainnet, native USDC, the Creator Desk recipient, and exactly 0.01 USDC.
+
+```sh
+X402_EXECUTE=0 node --import tsx web-to-markdown.ts https://example.com/
+```
+
+To authorize exactly one paid retry, privately load `X402_PRIVATE_KEY` from your own low-balance wallet and run:
+
+```sh
+X402_EXECUTE=1 node --import tsx web-to-markdown.ts https://example.com/
+```
+
+A successful paid run prints JSON with `markdown` and the settlement receipt, including its Base transaction hash. If payment is uncertain, inspect the transaction before retrying. When using a tagged directory link, set `X402_MARKETPLACE_SOURCE` to that link’s `utm_source` value to carry the referral through both requests.
+
+
 [![M8ven Score](https://m8ven.ai/badge/mcp/creatordeskai-prog-creator-desk-machine-products-jdmq77?v=ec1500d6e36f9dc6810829ea755e4e2c)](https://m8ven.ai/mcp/creatordeskai-prog-creator-desk-machine-products-jdmq77?s=readme)
 
 <img src="icon.png" alt="Creator Desk" width="96" align="right">
