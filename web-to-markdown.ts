@@ -1,6 +1,7 @@
 import {
-  decodePaymentRequiredHeader, decodePaymentResponseHeader, encodePaymentSignatureHeader, x402Client,
-} from "@x402/fetch";
+  decodePaymentRequiredHeader, decodePaymentResponseHeader, encodePaymentSignatureHeader,
+} from "@x402/core/http";
+import { x402Client } from "@x402/fetch";
 import { ExactEvmScheme } from "@x402/evm/exact/client";
 import { privateKeyToAccount } from "viem/accounts";
 
@@ -51,7 +52,7 @@ if (process.env.X402_EXECUTE !== "1") {
   const payment = await client.createPaymentPayload({ ...quote, accepts });
   // Exactly one paid retry. If its outcome is unclear, inspect the wallet before trying again.
   const response = await fetch(endpoint, {
-    ...init, headers: { ...headers, ...encodePaymentSignatureHeader(payment) },
+    ...init, headers: { ...headers, "PAYMENT-SIGNATURE": encodePaymentSignatureHeader(payment) },
     signal: AbortSignal.timeout(60_000),
   });
   const receipt = response.headers.get("PAYMENT-RESPONSE");
