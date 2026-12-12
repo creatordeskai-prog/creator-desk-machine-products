@@ -1,0 +1,26 @@
+{
+  "target_url": "https://example.com/",
+  "objective": "Fictional shopping-agent fixture. Ask for missing store evidence before recommending this product.",
+  "evidence": {
+    "contact_url": "https://example.com/contact",
+    "shipping_url": "https://example.com/shipping",
+    "privacy_url": "https://example.com/privacy",
+    "terms_url": "https://example.com/terms",
+    "product": {
+      "title": "Example Trail Mug",
+      "price": {
+        "amount": 25,
+        "currency": "USD"
+      },
+      "inventory": "in_stock"
+    },
+    "cart": {
+      "available": true,
+      "url": "https://example.com/cart"
+    },
+    "checkout": {
+      "available": true,
+      "url": "https://example.com/checkout"
+    }
+  }
+}

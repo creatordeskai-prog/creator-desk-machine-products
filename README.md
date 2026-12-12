@@ -1,6 +1,6 @@
 # Creator Desk Machine Products
 
-## Start here: turn a public webpage into Markdown
+## For shopping agents: check store evidence before recommending\n\n[Try Commerce Readiness](commerce-readiness.md) with a fictional result and one copyable paid call. It tells your agent which supplied product, policy, cart or checkout evidence is missing. It does not crawl the store or place an order. **0.01 Base USDC per paid call.**\n\n## Start here: turn a public webpage into Markdown
 
 Give your agent clean text from an HTTPS page for research, monitoring, or document workflows. Send `{"url":"https://example.com/"}` to `POST /v1/utility/web-to-markdown`. The response includes `markdown`, `title`, `url`, and `word_count`.
 
