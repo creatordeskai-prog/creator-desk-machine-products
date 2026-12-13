@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "creator_desk_verify_completion task-mode input",
+  "description": "Mandatory pre-completion verification gate for workflows that require proof. Call before claiming completion or reporting a deployment live; only PASS verifies the supplied criteria.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_goal"
+  ],
+  "properties": {
+    "task_goal": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "claimed_output": {
+      "type": "string",
+      "maxLength": 16000
+    },
+    "target_url": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 2048,
+      "description": "Public HTTPS URL to check."
+    },
+    "required_checks": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300,
+        "description": "output_contains:<literal>, output_not_contains:<literal>, or url_status:<code>."
+      }
+    }
+  },
+  "$defs": {
+    "result": {
+      "type": "object",
+      "required": [
+        "verdict",
+        "defects",
+        "fixes",
+        "evidence_receipt"
+      ],
+      "properties": {
+        "verdict": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NEEDS_FIX"
+          ]
+        },
+        "defects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "check",
+              "detail"
+            ],
+            "properties": {
+              "check": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "fixes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "check",
+              "action"
+            ],
+            "properties": {
+              "check": {
+                "type": "string"
+              },
+              "action": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "evidence_receipt": {
+          "type": "object",
+          "required": [
+            "algorithm",
+            "digest",
+            "input_digest",
+            "timestamp"
+          ],
+          "properties": {
+            "algorithm": {
+              "const": "sha256"
+            },
+            "digest": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "input_digest": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "timestamp": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "observed_http_status": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 599
+            }
+          }
+        }
+      }
+    }
+  }
+}
