@@ -1,5 +1,11 @@
 # Creator Desk Machine Products
 
+## Agent Repair Loop: check, investigate, retry
+
+[Try the free no-wallet demo](https://creatordeskai.com/repair-loop/?utm_source=github&utm_campaign=agent_repair_loop#demo), or [integrate the host-side loop](https://creatordeskai.com/repair-loop/integration.txt). It holds a draft when a check fails, investigates with new evidence, retries, and only releases a verified result. If the agent cannot verify a correction, it holds the result. You supply what counts as proof and which checks your agent runs.
+
+For independent evidence from a public HTTPS page, use MCP `creator_desk_verify_repair_evidence` or HTTP `POST /v1/agent/repair-evidence`. The optional paid check compares a literal quote or SHA-256 hash for **0.005 Base USDC**. It does not certify broad factual claims or spend on the agent’s behalf. [Find the paid route on x402scan](https://www.x402scan.com/server/1a5df917-f430-4d85-af99-16d10be43d47).
+
 ## For shopping agents: check store evidence before recommending\n\n[Try Commerce Readiness](commerce-readiness.md) with a fictional result and one copyable paid call. It tells your agent which supplied product, policy, cart or checkout evidence is missing. It does not crawl the store or place an order. **0.01 Base USDC per paid call.**\n\n## Start here: turn a public webpage into Markdown
 
 Give your agent clean text from an HTTPS page for research, monitoring, or document workflows. Send `{"url":"https://example.com/"}` to `POST /v1/utility/web-to-markdown`. The response includes `markdown`, `title`, `url`, and `word_count`.
