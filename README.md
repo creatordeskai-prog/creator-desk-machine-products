@@ -1,5 +1,30 @@
 # Creator Desk Machine Products
 
+## Quick start: connect remotely
+
+Use a client that supports **Streamable HTTP** and connect directly to `https://api.creatordeskai.com/mcp`. No npm package or local install is needed. Merge this entry into your client’s MCP config:
+
+```json
+{
+  "mcpServers": {
+    "creator-desk": { "url": "https://api.creatordeskai.com/mcp" }
+  }
+}
+```
+
+### Stdio-only clients: run the wrapper from source
+
+The `@creatordeskai/mcp-server` wrapper is not available from the public npm registry. Build it from source instead of trying to install it through `npx`. With Node.js 22.12 or later:
+
+```sh
+git clone https://github.com/creatordeskai-prog/creator-desk-machine-products.git
+cd creator-desk-machine-products/packages/mcp-server
+npm ci --ignore-scripts
+npm run build
+```
+
+Set your MCP client’s `command` to `node` and `args` to `["/absolute/path/to/creator-desk-machine-products/packages/mcp-server/dist/index.js"]`. See the [wrapper README](packages/mcp-server/README.md) for client-specific configuration locations and a local smoke test.
+
 ## Proof-Before-Done Verification Gate
 
 Call `creator_desk_verify_completion` **before reporting a task complete**. Define objective acceptance checks at the start, use them at important handoffs, and run the gate again before returning a final answer or claiming a public deployment is live. A workflow should move forward only on `PASS` for the required checks.
