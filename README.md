@@ -1,5 +1,24 @@
 # Creator Desk Machine Products
 
+## Proof-Before-Done Verification Gate
+
+Call `creator_desk_verify_completion` **before reporting a task complete**. Define objective acceptance checks at the start, use them at important handoffs, and run the gate again before returning a final answer or claiming a public deployment is live. A workflow should move forward only on `PASS` for the required checks.
+
+Connect a Streamable HTTP MCP client to `https://api.creatordeskai.com/mcp`. Call the tool with:
+
+```json
+{
+  "task_goal": "Verify the release note",
+  "claimed_output": "Version 1 is live.",
+  "required_checks": ["output_contains:Version 1", "output_not_contains:coming soon"]
+}
+```
+
+- `task_goal` is required in task mode. `claimed_output`, `target_url` (public HTTPS), and `required_checks` are optional. Check strings support `output_contains:<literal>`, `output_not_contains:<literal>`, and `url_status:<code>`. A supplied URL defaults to verifying HTTP 2xx unless you specify a status.
+- Results include `verdict` (`PASS`, `FAIL`, `NEEDS_FIX`), `defects`, `fixes`, and a timestamped SHA-256 `evidence_receipt`. Missing and unsupported criteria cannot pass. Recheck after addressing defects; a successful URL check alone does not prove a specific release or the truth of an arbitrary claim.
+- A paid call is **$0.01 in USDC on Base (`eip155:8453`)** to `0x1A734594F11A38745e79666489A5d050ce2276A1`. Eligible task-mode calls on `/mcp` share **25 calls per verified IP per UTC day** with HTTP Business Audit and Web to Markdown; reset is 00:00 UTC. Send `X-Creator-Desk-Skip-Trial: 1` on an unsigned call for a quote. No signature is needed to read it.
+- The legacy `target_url` + `evidence` storefront check and its existing HTTP route `/v1/commerce/readiness` are unchanged. The published task-mode [schema](verify-completion.schema.json) is separate from the legacy storefront contract.
+
 ## Agent Repair Loop: check, investigate, retry
 
 [Try the free no-wallet demo](https://creatordeskai.com/repair-loop/?utm_source=github&utm_campaign=agent_repair_loop#demo), or [integrate the host-side loop](https://creatordeskai.com/repair-loop/integration.txt). It holds a draft when a check fails, investigates with new evidence, retries, and only releases a verified result. If the agent cannot verify a correction, it holds the result. You supply what counts as proof and which checks your agent runs.
@@ -71,7 +90,7 @@ This repository holds public listing material only: the README, the registry `se
 | `creator_desk_lookup_dns` | DNS records for a public hostname (optional record type) | $0.002 |
 | `creator_desk_agent_preflight` | A2A + x402 readiness verdict for a public agent origin, with surface checks | $0.002 |
 | `creator_desk_check_broken_links` | Status, redirects and latency for up to 20 URLs; flags broken links | $0.005 |
-| `creator_desk_verify_completion` | Storefront commerce-readiness verdict: defects, fixes, evidence receipt | $0.01 |
+| `creator_desk_verify_completion` | Proof-Before-Done task gate, with legacy storefront evidence mode | $0.01 |
 | `creator_desk_word_count` | Word count / deterministic payment canary | $0.001 |
 | `creator_desk_machine_distribution_offers` | Machine Distribution pricing, page, and checkout links | Free |
 | `creator_desk_machine_acquisition_offers` | Machine Acquisition Network pricing, page, and checkout links | Free |
@@ -79,7 +98,7 @@ This repository holds public listing material only: the README, the registry `se
 
 All tools are read-only and carry MCP tool annotations. Every argument has a description.
 
-The same paid tools are also plain HTTP POST routes: `/v1/web/extract`, `/v1/url/inspect`, `/v1/dns/lookup`, `/v1/agent/preflight`, `/v1/web/broken-links`, `/v1/commerce/readiness`, and `/v1/marketplace/word-count`.
+Legacy commerce and other paid utilities also have HTTP routes; task-mode completion uses MCP: `/v1/web/extract`, `/v1/url/inspect`, `/v1/dns/lookup`, `/v1/agent/preflight`, `/v1/web/broken-links`, `/v1/commerce/readiness`, and `/v1/marketplace/word-count`.
 
 ## How payment works (x402)
 
