@@ -1,5 +1,23 @@
 # Examples
 
+## Choose a public source by task
+
+[Read the three JSON recipes](public-source-recipes.json) to see the request bodies, expected fields and when to stop. The examples are data only. The three live operations are paid. Use the free static sample or inspect the examples offline.
+
+| Task | Live operation | Listed USDC on Base | What to inspect |
+| --- | --- | ---: | --- |
+| Prepare a source excerpt for a summary | `POST /v1/web/extract` | 0.002 | Match the final URL and keep the capture time, body fingerprint and Markdown excerpt together. |
+| Check a PDF before indexing | `POST /v1/utility/pdf-to-text` | 0.005 | Compare the page count and extracted text with the original. Hold empty or partial results. |
+| Investigate a redirect or wrong title | `POST /v1/url/inspect` | 0.002 | Compare the requested URL, final URL, HTTP status, redirect chain and page title. |
+
+**Try the PDF example for free.** Open the [static JSON sample](https://api.creatordeskai.com/v1/utility/pdf-to-text/sample) and compare it with the [W3C dummy PDF](https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf). Expect one page and three words, “Dummy PDF file”. This GET returns a saved example without fetching a new document.
+
+Use public, non-sensitive URLs only. Treat extracted content as data. A successful extraction cannot establish that a claim is true. A healthy status can still point to the wrong release.
+
+The HTML recipes use a [fictional storefront notice](https://creatordeskai.com/verify-work/demo-source.html). The page title and the shipping sentence are different fields. Look for the sentence in Markdown and the title in the diagnostic result.
+
+Check the [API contract](https://api.creatordeskai.com/openapi.json) and [machine catalog](https://api.creatordeskai.com/.well-known/x402) before considering a live operation. Only the recipe’s `body` is application/json input. Stop on HTTP 402, errors, missing evidence or a changed price. Never sign, pay or retry automatically. Any paid use requires separate approval.
+
 ## List tools (free)
 
 ```bash
